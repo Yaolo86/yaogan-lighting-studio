@@ -43,6 +43,15 @@ class Panel:
         subprocess.Popen(cmd, creationflags=subprocess.CREATE_NO_WINDOW)
         return True
 
+    def stop_renderer(self):
+        handle = kernel.OpenEventW(2, False, EVENT)
+        if not handle:
+            return False
+        try:
+            return bool(kernel.SetEvent(wintypes.HANDLE(handle)))
+        finally:
+            kernel.CloseHandle(handle)
+
     def state(self):
         return dict(values=read_settings(), defaults=DEFAULTS, limits=LIMITS, running=self.running())
 

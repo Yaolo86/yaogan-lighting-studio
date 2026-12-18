@@ -60,7 +60,10 @@ EXT = {0x1c:88, 0x1d:228, 0x35:84, 0x38:230, 0x47:74, 0x48:82, 0x49:75,
 
 
 class Keyboard:
-    def __init__(self):
+    all_keyboards = False
+
+    def __init__(self, all_keyboards=False):
+        self.all_keyboards = all_keyboards
         self.window = u.CreateWindowExW(0, 'STATIC', 'MADE90 lighting input', 0, 0, 0, 0, 0,
                                         ptr(-3), None, None, None)
         if not self.window:
@@ -104,7 +107,7 @@ class Keyboard:
                 if buttons & 4:
                     click('right')
             return
-        if header.type != 1 or length < Packet.data.offset + ct.sizeof(Key) or not self._is_made90(header.device):
+        if header.type != 1 or length < Packet.data.offset + ct.sizeof(Key) or not (self.all_keyboards or self._is_made90(header.device)):
             return
         key = packet.data.key
         usage = (EXT if key.flags & 2 else SCAN).get(key.scan)

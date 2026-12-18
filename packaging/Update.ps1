@@ -1,5 +1,5 @@
 $ErrorActionPreference='Stop'
-$latest=Invoke-RestMethod 'https://api.github.com/repos/Yaolo86/made90-lighting-studio/releases/latest' -Headers @{'User-Agent'='MADE90-Lighting-Studio'}
+$latest=Invoke-RestMethod 'https://api.github.com/repos/Yaolo86/yaogan-lighting-studio/releases/latest' -Headers @{'User-Agent'='MADE90-Lighting-Studio'}
 if ($latest.tag_name -notmatch '^v(\d+\.\d+\.\d+)$') {throw 'Unsupported release tag'}
 $version=$Matches[1]
 $record=Join-Path $env:LOCALAPPDATA 'Programs\MADE90 Lighting Studio\installed.json'
@@ -7,7 +7,7 @@ if (Test-Path -LiteralPath $record) {
     $installed=Get-Content -LiteralPath $record -Raw | ConvertFrom-Json
     if ([version]$installed.version -ge [version]$version) {Write-Output "Already up to date: v$($installed.version)";return}
 }
-$name="MADE90-Lighting-Studio-v$version-Windows-x64.zip"
+$name="Yaogan-Lighting-Studio-v$version-Windows-x64.zip"
 $asset=@($latest.assets | Where-Object name -eq $name)
 if ($asset.Count -ne 1 -or $asset[0].digest -notmatch '^sha256:([0-9a-fA-F]{64})$') {throw 'Missing release archive or GitHub asset digest'}
 $digest=$Matches[1]

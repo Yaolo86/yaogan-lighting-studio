@@ -1,0 +1,19 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>G610 灯效面板</title><style><!--PANEL_STYLE--></style></head>
+<body><div class="shell"><aside>
+<div class="brand"><span class="appmark" aria-hidden="true"><i>&#xE765;</i></span><div><strong>耀感灯控</strong><small>LOGITECH G610</small></div></div>
+<nav aria-label="灯效导航">
+<div class="group">工作台</div><button data-page="general" class="nav active" aria-current="page"><i>&#xE706;</i>亮度与背光</button>
+<div class="group">效果设置</div><button data-page="touch" class="nav"><i>&#xE815;</i>指尖热区</button><button data-page="mouse" class="nav"><i>&#xE962;</i>鼠标联动</button><button data-page="music" class="nav"><i>&#xE8D6;</i>音乐律动</button>
+</nav>
+<div class="aside-bottom"><div class="device"><span class="deviceicon"><i>&#xE765;</i></span><div><strong>Logitech G610</strong><small>USB 逐键白光灯控</small></div></div>
+<button class="service badge" id="service" type="button"><span class="dot"></span><span id="serviceText">正在检查灯控</span></button>
+<button id="startupToggle" type="button" role="switch" aria-checked="false" aria-label="开机自启动" aria-describedby="startupText" title="登录 Windows 时自动启动后台灯控" disabled><span>开机自启动<small id="startupText">读取中…</small></span><span class="switch-track" aria-hidden="true"></span></button>
+<button class="quiet" id="startupSettings" type="button" hidden>打开 Windows 启动设置</button></div>
+</aside><div class="workspace"><div class="titlebar"><div class="pywebview-drag-region" id="dragbar"></div><div class="window-controls" aria-label="窗口控制"><button data-win="minimize" aria-label="最小化" title="最小化"><span class="minus"></span></button><button data-win="maximize" aria-label="最大化或还原" title="最大化 / 还原"><span class="square"></span></button><button data-win="close" aria-label="关闭面板" title="关闭面板，灯控继续运行"><span class="cross"></span></button></div></div><main><div class="content">
+<header><div><h1 id="pageTitle">亮度与背光</h1><p id="intro">调整 G610 单色白光背光的亮度、对比度、待机底光以及 G 标和媒体键联动。</p></div><span id="saved" role="status">正在读取设置</span></header>
+<section class="card preview"><div class="cardhead"><span class="tile silver"><i>&#xE765;</i></span><div><h2>键盘预览</h2><p id="frameStatus">等待键盘确认灯光帧</p></div><div class="preview-actions"><div class="seg"><button id="live" aria-pressed="true">实时同步</button><button id="demo" aria-pressed="false">效果试播</button></div><button hidden class="quiet try" id="sample"><i>&#xE768;</i>模拟节拍</button></div></div>
+<div class="stage"><div class="deck" id="deck" aria-label="Logitech G610 104键示意"><div class="roller" aria-hidden="true" title="音量滚轮"></div><div id="keys"></div></div></div></section>
+<div id="controls"></div><footer><span><i>&#xE73E;</i> 设置自动保存，关闭面板后灯效继续运行；停止后自动交还 G HUB</span><div class="footer-actions"><button id="stopBtn" class="quiet" hidden>停止灯效</button><button id="reset" class="quiet">恢复默认</button></div></footer>
+</div></main></div></div>
+<dialog id="confirm"><h2>恢复默认灯效？</h2><p>亮度、光晕对比度、底光、各层速度范围和鼠标联动选项都将恢复为初始值。</p><div><button class="quiet" id="cancel">取消</button><button class="primary" id="applyReset">恢复默认</button></div></dialog>
+<script id="lamps" type="application/json"><!--PANEL_LAMPS--></script><script><!--PANEL_SCRIPT--></script></body></html>

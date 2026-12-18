@@ -4,7 +4,7 @@ $root = Join-Path $env:LOCALAPPDATA 'Programs\MADE90 Lighting Studio'
 $manifest = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'manifest.json') -Raw | ConvertFrom-Json
 if ($manifest.version -notmatch '^\d+\.\d+\.\d+$') {throw 'Invalid release version'}
 $target = Join-Path $root ('v'+$manifest.version)
-$required = @('MADE90-Lighting.exe','MADE90-Panel.exe','made90ctl.exe','Update.ps1','README.md','LICENSE')
+$required = @('MADE90-Lighting.exe','Yaogan-Lighting.exe','YaoganCtl.exe','G610-Lighting.exe','made90ctl.exe','Update.ps1','README.md','AI-API.md','Studio.txt','THIRD_PARTY_NOTICES.md','LICENSE')
 $shell = New-Object -ComObject WScript.Shell
 function Set-Shortcut($path, $program, $arguments) {
     $link=$shell.CreateShortcut($path)
@@ -60,8 +60,9 @@ try {
     }
     $target=Install-Payload $previous
     $engine=Join-Path $target 'MADE90-Lighting.exe'
-    $panel=Join-Path $target 'MADE90-Panel.exe'
-    $menu=Join-Path ([Environment]::GetFolderPath('Programs')) 'MADE90 Lighting Studio'
+    $panel=Join-Path $target 'Yaogan-Lighting.exe'
+    $legacyMenu=Join-Path ([Environment]::GetFolderPath('Programs')) 'MADE90 Lighting Studio'
+    $menu=Join-Path ([Environment]::GetFolderPath('Programs')) 'Yaogan Lighting Studio'
     New-Item -ItemType Directory -Path $menu -Force | Out-Null
     $old=@(Get-Process -Name 'MADE90-Lighting' -ErrorAction SilentlyContinue | Where-Object {$_.SessionId -eq (Get-Process -Id $PID).SessionId})
     if ($old.Count) {
@@ -75,10 +76,20 @@ try {
     $startup=Join-Path ([Environment]::GetFolderPath('Startup')) 'MADE90 Lighting Studio.lnk'
     if ($NoStartup) {
         if (Test-Path -LiteralPath $startup) {Remove-Item -LiteralPath $startup}
-    } elseif ($firstInstall -or (Test-Path -LiteralPath $startup)) {
+    } elseif (Test-Path -LiteralPath $startup) {
         Set-Shortcut $startup $engine ''
     }
-    Set-Shortcut (Join-Path $menu 'MADE90 Lighting Studio.lnk') $panel ''
+    Set-Shortcut (Join-Path $menu 'Yaogan Lighting Studio.lnk') $panel ''
+    if (Test-Path -LiteralPath (Join-Path $legacyMenu 'MADE90 Lighting Studio.lnk')) {
+        Set-Shortcut (Join-Path $legacyMenu 'MADE90 Lighting Studio.lnk') $panel ''
+    }
+    $gLink=Join-Path ([Environment]::GetFolderPath('Startup')) 'G610 Lighting Studio.lnk'
+    if (Test-Path -LiteralPath $gLink) {
+        $gTarget=$shell.CreateShortcut($gLink).TargetPath
+        if ($gTarget -and $gTarget.StartsWith($root+'\',[StringComparison]::OrdinalIgnoreCase)) {
+            Set-Shortcut $gLink (Join-Path $target 'G610-Lighting.exe') ''
+        }
+    }
     $ps=Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe'
     Set-Shortcut (Join-Path $menu 'Check for updates.lnk') $ps ('-NoProfile -ExecutionPolicy Bypass -File "'+(Join-Path $target 'Update.ps1')+'"')
     $tempRecord=$record+'.tmp'
@@ -86,7 +97,7 @@ try {
     if (Test-Path -LiteralPath $record) {
         [IO.File]::Replace($tempRecord,$record,($record+'.bak'))
     } else {[IO.File]::Move($tempRecord,$record)}
-    Start-Process -FilePath $engine -WindowStyle Hidden
-    if ($previousPanels.Count) {Start-Process -FilePath $panel}
+    if ($old.Count) {Start-Process -FilePath $engine -WindowStyle Hidden}
+    Start-Process -FilePath $panel
     Write-Output "Installed v$($manifest.version) in $target"
 } finally {$mutex.ReleaseMutex();$mutex.Dispose()}

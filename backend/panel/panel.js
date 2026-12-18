@@ -212,6 +212,8 @@ async function bindProfiles(){
   try{await refresh()}catch(e){if(list.isConnected)message('无法读取方案列表',true)}
 }
 function syncControls(){
+  window.syncStudio?.();
+  window.studioTitle?.();
   const mouseSwitch=$('#mouseClicks');
   if(mouseSwitch){
     mouseSwitch.setAttribute('aria-checked',String(values.mouse_clicks));
@@ -382,6 +384,7 @@ function bindWindow(){
 
 function setRunning(on){
   $('#service').classList.toggle('online',on);$('#service').disabled=on;$('#serviceText').textContent=on?'灯控运行中':'灯控已停止 · 点击启动';
+  window.studioService?.();
 }
 function bindStartup(){
   const toggle=$('#startupToggle'),settings=$('#startupSettings');
@@ -423,10 +426,11 @@ function bindStartup(){
   refresh();
 }
 async function init(){
-  api=window.pywebview.api;
+  api=window.studioApi || window.pywebview.api;
   try{
     const state=await api.state();({values,defaults,limits}=state);
     setRunning(state.running);buildBoard();render();switchMode(true);bindWindow();bindStartup();readFrames();message('已读取设置');
+    window.mountStudio?.({get:()=>values, update, waitForSave, message, switchMode, busy:()=>applyingProfile});
     document.querySelectorAll('.nav').forEach(b=>b.onclick=()=>{if(current===b.dataset.page)return;current=b.dataset.page;render();if(!live)switchMode(false);$('main').scrollTop=0});
     $('#live').onclick=()=>switchMode(true);$('#demo').onclick=()=>switchMode(false);
     $('#sample').onclick=()=>{if(current==='mouse'){mousePreview(true);return}showSwatch=false;beatTime=performance.now();animate()};

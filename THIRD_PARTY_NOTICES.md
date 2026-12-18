@@ -59,3 +59,9 @@ Windows EXE 由 PyInstaller 生成。
 本项目是非官方项目，与 MelGeek、Microsoft、Qt、Nuxt 或本文提到的其他第三方厂商没有从属、赞助、背书或官方支持关系。产品名称和商标归各自权利人所有。
 
 本软件按原样提供，不提供任何担保。用户和二次分发者在使用或分发前，应自行复核所在地法律、上游许可证、平台规则，以及设备/固件风险。
+
+## v2.0 多品牌组件
+
+- openrgb-python 0.3.8，GPL-3.0，见 third-party/openrgb-python/LICENSE.md 和 https://github.com/jath03/openrgb-python 。用户自行安装 OpenRGB SDK 服务。
+- PyWinRT 运行时与 Windows API 投影，MIT，见 third-party/winrt-*/LICENSE 和 https://github.com/pywinrt/pywinrt 。
+- VIA 标准通道与命令编号参考 https://github.com/qmk/qmk_firmware/blob/master/quantum/via.h 和 https://github.com/qmk/qmk_firmware/blob/master/quantum/via.c 。未附带键盘固件或厂商 SDK DLL。
